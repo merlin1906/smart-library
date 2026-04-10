@@ -1,0 +1,86 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Library Request Workflow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>Smart Library Request Workflow</h1>
+  <p>ServiceNow-based Book Request System</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#request">Request Book</a>
+  <a href="#status">Track Status</a>
+</nav>
+
+<div class="container">
+
+  <div id="home" class="card">
+    <h2>Welcome</h2>
+    <p>This smart workflow allows students and staff to request books digitally using a ServiceNow-based system. Requests are automatically routed for approval and fulfillment.</p>
+  </div>
+
+  <div id="request" class="card">
+    <h2>Request a Book</h2>
+    <form onsubmit="submitForm(event)">
+      <label>Name</label>
+      <input type="text" required>
+
+      <label>Email</label>
+      <input type="email" required>
+
+      <label>Book Title</label>
+      <input type="text" required>
+
+      <label>Author</label>
+      <input type="text">
+
+      <label>Request Type</label>
+      <select>
+        <option>New Book</option>
+        <option>Borrow</option>
+        <option>Reserve</option>
+      </select>
+
+      <label>Additional Notes</label>
+      <textarea rows="4"></textarea>
+
+      <button type="submit">Submit Request</button>
+    </form>
+  </div>
+
+  <div id="status" class="card">
+    <h2>Track Request Status</h2>
+    <input type="text" placeholder="Enter Request ID">
+    <button onclick="checkStatus()">Check Status</button>
+    <p id="statusResult"></p>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Smart Library Workflow | Powered by ServiceNow</p>
+</footer>
+
+<script>
+  function submitForm(event) {
+    event.preventDefault();
+    alert("Request submitted successfully! (Simulated ServiceNow workflow)");
+  }
+
+  function checkStatus() {
+    document.getElementById("statusResult").innerText = "Status: Pending Approval";
+  }
+</script>
+
+</body>
+</html>
+
+
